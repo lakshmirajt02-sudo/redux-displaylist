@@ -1,0 +1,30 @@
+ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  background-color: plum;
+  color: lavender;
+  padding: 20px 40px;
+  border-radius: 10px;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+ul li a {
+  color: lavender;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  transform: translateY(-2px);
+}
+
+ul li a:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}

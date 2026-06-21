@@ -1,0 +1,110 @@
+h1{
+   text-align: center;
+   color:#311432
+}
+
+.container{
+   display: flex;
+   justify-content: center;
+   flex-wrap:wrap;
+   gap: 60px;
+   background-color: #F5F5F7;
+   padding:20px;
+   border-radius: 10px;
+}
+
+button{
+   border-style: none;
+   padding:10px;
+   color:white;
+   background-color: #FF6F61;
+   border-radius:10px;
+}
+button:hover{
+   background-color:#fd5242
+}
+
+/* users  */
+/* Users Page Styling */
+.users-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.users-page h1 {
+  text-align: center;
+  color: #2c3e50;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+.users-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.user-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transition: all 0.3s ease;
+  border-left: 4px solid #daa5c0;
+}
+
+.user-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+.user-card p {
+  margin: 6px 0;
+  font-size: 1rem;
+  color: #5a6c7d;
+}
+
+.user-card p span {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.user-card button {
+  background: linear-gradient(135deg, #daa5c0 0%, #fd5892 100%);
+  color: white;
+  border: none;
+  padding: 12px 10px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(218, 165, 192, 0.3);
+  margin-top: 15px;
+  width: 100%;
+}
+
+.user-card button:hover {
+  background: linear-gradient(135deg, #c48b9f 0%, #a87084 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(218, 165, 192, 0.4);
+}
+
+.user-card button:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .users-page h1 {
+    font-size: 2rem;
+  }
+}
