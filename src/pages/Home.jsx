@@ -26,14 +26,39 @@ const Home = () => {
    }
    // console.log(formData);
 
-   const handleSubmit = (e) =>{
-      e.preventDefault()
-      alert("User created")
-      dispatch(setUsers(formData))
-      setTimeout(()=>{
-         navigate ("/users")
-      },2000)  
+   const handleSubmit = (e) => {
+   e.preventDefault();
+
+   if (!formData.name.trim()) {
+      alert("Name is required");
+      return;
    }
+   if (!formData.email.trim()) {
+      alert("Email is required");
+      return;
+   }
+   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+   if (!emailRegex.test(formData.email)) {
+      alert("Enter a valid email");
+      return;
+   }
+   if (!formData.city.trim()) {
+      alert("City is required");
+      return;
+   }
+
+   dispatch(setUsers(formData));
+   alert("User created");
+   setFormData({
+      name: "",
+      email: "",
+      city: ""
+   });
+
+   setTimeout(() => {
+      navigate("/users");
+   }, 1000);
+   };
 
    const handleinputData = (e)=>{
       const {name, value} = e.target
@@ -41,16 +66,38 @@ const Home = () => {
    }
    // console.log(inputData);
 
-   const handleFruitSubmit = (e)=>{
-      e.preventDefault()
-      alert('Fruit created')
-      dispatch(setFruits(inputData))
-      setTimeout(()=>{
-         navigate('/fruit')    
-      },1800)
-     
-      
+   const handleFruitSubmit = (e) => {
+   e.preventDefault();
+
+   if (!inputData.name.trim()) {
+      alert("Fruit name is required");
+      return;
    }
+   if (!inputData.color.trim()) {
+      alert("Color is required");
+      return;
+   }
+   if (!inputData.price) {
+      alert("Price is required");
+      return;
+   }
+   if (Number(inputData.price) <= 0) {
+      alert("Price must be greater than 0");
+      return;
+   }
+
+   dispatch(setFruits(inputData));
+   alert("Fruit created");
+
+   setInputData({
+      name: "",
+      color: "",
+      price: ""
+   });
+   setTimeout(()=>{
+      navigate("/fruit");
+   }, 1000);
+   };
   
    
   return (
@@ -102,7 +149,8 @@ const Home = () => {
             placeholder='Enter the fruit name' 
             name = 'name'
             value = {inputData.name}
-            onChange = {handleinputData}/> <br /><br />
+            onChange = {handleinputData}/> 
+            <br /><br />
          {/* color  */}
          <label htmlFor="">Color: </label> 
          <input 
@@ -110,7 +158,9 @@ const Home = () => {
             placeholder='Enter color' 
             name = 'color'
             value = {inputData.color}
-            onChange = {handleinputData}/> <br /><br />
+            onChange = {handleinputData}/> 
+            
+     <br /><br />
          {/* price  */}
          <label htmlFor="">Price : </label> 
          <input 
@@ -118,7 +168,8 @@ const Home = () => {
             placeholder='Enter the price' 
             name = 'price'
             value = {inputData.price}
-            onChange = {handleinputData}/> <br /><br />
+            onChange = {handleinputData}/>
+            <br /><br />
 
             <button type='submit'>Submit</button>
       </form>

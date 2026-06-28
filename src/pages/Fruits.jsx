@@ -7,7 +7,7 @@ const Fruits = () => {
    const dispatch= useDispatch()
 
    const handleDelete=(index)=>{
-      const isConfirm = window.confirm('Are you sure you want to dleete this fruit}')
+      const isConfirm = window.confirm('Are you sure you want to dleete this fruit')
       if(isConfirm){
          dispatch(deleteFruit(index))
       }
